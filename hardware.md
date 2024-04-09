@@ -2,8 +2,8 @@
 
 ## Breadboard Experiments
 
-![Breadboard](pictures/01 BreadBoard with 2 SX1268.jpg "Breadboard arrangement 1")
-![Breadboard](pictures/02 BreadBoard with 2 SX1268.jpg "Breadboard arrangement 2")
+![Breadboard](<pictures/01 BreadBoard with 2 SX1268.jpg> "Breadboard arrangement 1")
+![Breadboard](<pictures/02 BreadBoard with 2 SX1268.jpg> "Breadboard arrangement 2")
 
 Used 2 low cost SX1268 modules on the same SPI for various tests. Add
 
@@ -22,7 +22,7 @@ To simplify the design this board doesn't contain a charger or power switch (can
 
 This PCB is sized to fit into an Hammond or Fisher aluminum case, but also have 4 mounting holes (M3).
 
-![First Board](pictures/03 C2LORAGW PT01.jpg "C2LORAGA Prototype 1")
+![First Board](<pictures/03 C2LORAGW PT01.jpg> "C2LORAGA Prototype 1")
 
 ### Issues
 
