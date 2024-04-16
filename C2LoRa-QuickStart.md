@@ -1,6 +1,6 @@
 # Quick Start
 
-**Attention:** This project is in a very early alpha state. It lacks in some basic features and in documatation.
+**Attention:** This project is in a very early alpha state. It lacks in some basic features and in documentation.
 
 
 ## Preparation
