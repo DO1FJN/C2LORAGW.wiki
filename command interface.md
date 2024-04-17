@@ -89,12 +89,151 @@ Result:
 
 ## set / get
 
-tbd
+### info
 
+Prints out some basic information.
+
+### startup
+
+Defines the startup operation mode of this device. Possible modes are:
+
+`OFFLINE | DONGLE | STANDBY | ONAIR | NOWIFI`
+
+Example: `set startup onair` after restart or powering up, the receiver is turned on.
+
+| startup | description |
+| ------- | ----------- |
+| offline | no wifi nor C2LORA is active after boot |
+| dongle  | wifi will be turnd on, but C2LORA is disabled = "couch device" |
+| standby | (default) wifi and C2LORA are enable, but C2LORA is not receiving |
+| onair   | wifi and C2LORA are enabled, C2LORA is receiving |
+| nowifi  | wifi is disabled ("away from home"), but C2LORA is enabled and receiving |
+
+
+### callsign
+
+Your ham radio callsign or a special station callsign.
+
+Example: `set callsign DO1FJN`
+
+This setting will be transmitted within the first packet.
+
+### recipient
+
+A callsign of a station that is called for. Needed within a routed network (hotspot / relay). Use `CQCQCQ` if not used. Can be
+later utilized to control speech message reception (if implemented).
+
+Example: `set recipient CQCQCQ`
+
+This setting will be transmitted within the first packet.
+
+### KoS
+
+Kind-Of-Station. This defines what this device is primary used. Valid values are:
+
+`portable | mobile | station | hotspot | relay`
+
+Default setting is "hotspot".
+
+Example: `set kos portable` this device is carried around and equipped with an battery.
+
+This setting will be transmitted within the first packet.
+
+### areacode
+
+The areacode is part oft the first packet with exceptions: C2LORA modes 0 and 1 will not transmit this information. The area
+code can be a letter triplet or 2 letters followed by a number. It should be used for coarse area identification.
+
+In Germany there are area codec number plates...
+
+Example: `set areacode WZ`
+
+### locator
+
+The maidenhead grid square locator of this station. This information is part of the first packet transmitted, but *only* in
+C2LORa modes 7 and 9.
+
+Example: `set locator IO91TL` west of London (random picked location)
+
+### hostname
+
+Set the local hostname ("network name") of this device. Used to differentiate between 2 C2LORA devices (in a dongle + hotspot)
+configuration. The hostname is also shown as command prompt.
+
+Example: `set hostname atticantenna`
+
+### volume
+
+Set / get the speaker volume. Set requires a value in dB/4 steps. Get shows the volume in dB.
+
+Example: `set volume -12` set the volume to 3dB below the reference value.
+
+### micgain
+
+Set / get the microphone gain. Set requires a value in dB/4 steps. Get shows the volume in dB.
+
+Example: `set micgain 16` set the volume to 4dB above the reference value.
+
+### udptarget
+
+A IPv4 address or a hostname (DNS or servername) of another C2LORA device or an PC / RaspPi with a DV-RPTR-app software. Use the
+special value `broadcast` (default) to transmit the all devices within the local network.
+
+Example: `set udptarget LoraGW2.fritz.box` (define a singular target, disables broadcast)
+
+**Warning** using 2 or more C2LORA devices within the same network AND on the same frequency will result in endless loops
+(UHF <-> HAMdLNK). Be sure that only one device is active on UHF while the other is configured in dongle mode.
+
+In the case of a pubic IPv4 address or an DynDNS two devices can "connected" (wrong word for UDP-RPT based packets) using the
+internet itself...
+
+---
 
 ## wifi
 
-tbd
+### info
+
+Prints out a configuration file on the console.
+
+### mode
+
+Setup the wifi station or access point mode. For now only wifi-station is implemented.
+
+Supported modes (for now): `off | wpa-psk | wpa-enterprise`
+
+Example: `wifi mode wpa-psk`
+
+### ssid
+
+For all modes: Use this to set the "name" of your wifi network. Use quotes if any space character is withing this string.
+
+Example: `wifi ssid "My very poor 2.4GHz Wifi"`
+
+### preshardkey
+
+For WPA-PSK this is the "password" / "secret" for your network. Use quotes if any space character is withing this string.
+
+Example: `wifi presharedkey "This is not a good secret!"`
+
+
+### username | password | identity
+
+All 3 parameters are used in WPA-Enterprise mode. Use "quoted text" if your username, identity or password contains any space
+characters.
+
+Example: `wifi username "John Doe 12"`
+
+### set
+
+Activate changes done with upper commands by restarting wifi.
+
+### enable
+
+Enables (if configured) or disables wifi.
+
+Example: `wifi enable off` turns off wifi till restart or `enable on` command.
+
+---
 
 ## free
 
